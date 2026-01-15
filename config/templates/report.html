@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          animation: {
+            'mesh': 'mesh 15s ease infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'slide-up': 'slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'slide-down': 'slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            mesh: {
+              '0%, 100%': { 'background-position': '0% 50%' },
+              '50%': { 'background-position': '100% 50%' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            slideUp: {
+              'from': { transform: 'translateY(40px)', opacity: '0', filter: 'blur(10px)' },
+              'to': { transform: 'translateY(0)', opacity: '1', filter: 'blur(0)' }
+            },
+            slideDown: {
+              'from': { transform: 'translateY(-40px)', opacity: '0' },
+              'to': { transform: 'translateY(0)', opacity: '1' }
+            },
+            shimmer: {
+              '100%': { transform: 'translateX(100%)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Animated Mesh Background */
+    .mesh-bg {
+      background: linear-gradient(-45deg, #0f172a, #1e1b4b, #2d0606, #020617);
+      background-size: 400% 400%;
+      animation: mesh 15s ease infinite;
+      position: relative;
+      overflow-x: hidden; /* Prevent scrollbar from canvas */
+    }
+
+    /* Lightning Canvas Layer */
+    #lightning-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0; /* Behind content */
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    /* The Flash Overlay */
+    #flash-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 1; 
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.1s;
+      mix-blend-mode: overlay;
+    }
+
+    /* Input Focus Shine */
+    .input-field {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .input-field:focus-within {
+      transform: translateX(8px);
+    }
+
+    /* Smooth Button Ripple Effect Simulation */
+    .btn-glow:hover {
+      box-shadow: 0 0 25px rgba(220, 38, 38, 0.6);
+    }
+
+    /* Staggered Entrance */
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    
+    /* Ensure form is clickable above canvas */
+    main {
+      position: relative;
+      z-index: 10;
+    }
+  </style>
+
+  <title>{% block title %}Report Scam{% endblock %}</title>
+</head>
+
+<body class="mesh-bg text-gray-100 min-h-screen selection:bg-red-500/30">
+
+<canvas id="lightning-canvas"></canvas>
+<div id="flash-overlay"></div>
+
+{% include "includes/topbar.html" %}
+
+<main class="relative flex items-center justify-center px-4 py-12 sm:py-24">
+  
+  <div class="absolute top-1/4 -left-20 w-64 h-64 bg-red-600/10 rounded-full blur-[100px] animate-float"></div>
+  <div class="absolute bottom-1/4 -right-20 w-64 h-64 bg-blue-600/10 rounded-full blur-[100px] animate-float" style="animation-delay: 2s"></div>
+
+  <div class="w-full max-w-xl relative z-20">
+
+    <div class="text-center mb-10 animate-slide-down">
+      <div class="inline-block p-4 bg-red-500/10 rounded-2xl mb-4 border border-red-500/20 shadow-inner backdrop-blur-sm">
+        <svg class="w-10 h-10 text-red-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-linear-to-b from-white to-gray-400">
+        Report a Scam
+      </h1>
+      <p class="mt-2 text-gray-400 font-medium">Your report helps protect the community.</p>
+    </div>
+
+    <form method="POST"
+      class="bg-white/5 backdrop-blur-xl border border-white/10 p-6 sm:p-10 rounded-[2.5rem] shadow-2xl 
+             space-y-6 animate-slide-up transition-all duration-500 hover:border-red-500/30">
+      {% csrf_token %}
+
+      <div class="input-field stagger-1">
+        <label class="block text-xs font-bold uppercase tracking-widest text-red-500 mb-2 ml-1">Scam Type</label>
+        <select name="category"
+          class="w-full border border-white/10 rounded-2xl p-4 bg-black/40 text-white
+                 focus:ring-2 focus:ring-red-600 focus:bg-black/60 focus:outline-none transition-all cursor-pointer">
+          {% for c in categories %}
+          <option value="{{ c.id }}" class="bg-gray-900">{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="input-field stagger-2">
+        <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2 ml-1">Platform / Service</label>
+        <input name="platform"
+          placeholder="e.g. bKash, WhatsApp, Telegram"
+          class="w-full border border-white/10 rounded-2xl p-4 bg-black/40 text-white placeholder:text-gray-600
+                 focus:ring-2 focus:ring-red-600 focus:bg-black/60 focus:outline-none transition-all"/>
+      </div>
+
+      <div class="input-field stagger-3">
+        <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2 ml-1">Incident Details</label>
+        <textarea name="description" rows="4"
+          placeholder="How did it happen?"
+          class="w-full border border-white/10 rounded-2xl p-4 bg-black/40 text-white placeholder:text-gray-600 resize-none
+                 focus:ring-2 focus:ring-red-600 focus:bg-black/60 focus:outline-none transition-all"></textarea>
+      </div>
+
+      <div class="input-field stagger-4">
+        <label class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2 ml-1">Financial Loss (৳)</label>
+        <input name="amount" type="number"
+          placeholder="Enter amount (if any)"
+          class="w-full border border-white/10 rounded-2xl p-4 bg-black/40 text-white placeholder:text-gray-600
+                 focus:ring-2 focus:ring-red-600 focus:bg-black/60 focus:outline-none transition-all"/>
+      </div>
+
+      <div class="pt-4">
+        <button
+          class="btn-glow group relative w-full bg-red-600 hover:bg-red-500 text-white py-4 rounded-2xl font-bold text-lg
+                 active:scale-95 transition-all duration-300 overflow-hidden shadow-lg shadow-red-900/20">
+          <span class="relative z-10 flex items-center justify-center">
+            Submit Secret Report
+            <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </span>
+          <div class="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-center space-x-2 py-2">
+        <div class="h-px w-8 bg-gray-700"></div>
+        <p class="text-xs text-gray-500 uppercase tracking-widest font-bold">
+          Encrypted & Anonymous
+        </p>
+        <div class="h-px w-8 bg-gray-700"></div>
+      </div>
+    </form>
+
+  </div>
+</main>
+
+{% block content %}{% endblock %}
+{% include "includes/fotter.html" %}
+
+<script>
+  const canvas = document.getElementById('lightning-canvas');
+  const ctx = canvas.getContext('2d');
+  const flashOverlay = document.getElementById('flash-overlay');
+
+  let width, height;
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function drawLightning(x, y, opacity) {
+    ctx.beginPath();
+    ctx.strokeStyle = `rgba(200, 220, 255, ${opacity})`;
+    ctx.lineWidth = random(1, 2);
+    ctx.moveTo(x, y);
+
+    let currentX = x;
+    let currentY = y;
+
+    // Draw bolts downwards
+    while (currentY < height) {
+      currentX += random(-20, 20); // Zigzag
+      currentY += random(10, 40);   // Downward progression
+      ctx.lineTo(currentX, currentY);
+    }
+    ctx.stroke();
+  }
+
+  function triggerFlash() {
+    flashOverlay.style.opacity = random(0.1, 0.4); // Subtle flash
+    setTimeout(() => {
+      flashOverlay.style.opacity = 0;
+    }, 150);
+  }
+
+  function loop() {
+    // Clear canvas with a fade effect to leave trails? No, crisp clear for lightning.
+    ctx.clearRect(0, 0, width, height);
+
+    // Random chance to strike
+    if (Math.random() < 0.02) { // Adjust for frequency (0.02 is approx once per second @ 60fps)
+      const startX = random(0, width);
+      
+      // Main bolt
+      drawLightning(startX, 0, random(0.6, 1));
+      
+      // Optional: Secondary bolt
+      if(Math.random() > 0.5) {
+         drawLightning(startX + random(-50, 50), 0, random(0.3, 0.6));
+      }
+
+      triggerFlash();
+    }
+    
+    // Sometimes double flash without new bolt for realism
+    if (Math.random() < 0.005) {
+        triggerFlash();
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  loop();
+</script>
+
+</body>
+</html>

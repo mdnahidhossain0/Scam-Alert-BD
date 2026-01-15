@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Scam Categories | Knowledge Base{% endblock %}
+
+{% block content %}
+
+<style>
+  /* --- Custom Animation Keyframes --- */
+  
+  /* Smooth entry from bottom */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Subtle breathing background glow */
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.05); }
+  }
+
+  /* Text gradient shimmer effect */
+  @keyframes shimmer {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+
+  /* --- Utility Classes --- */
+  
+  .animate-fade-up {
+    animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    opacity: 0; /* Start hidden */
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 8s ease-in-out infinite;
+  }
+
+  /* Mask to fade out the grid at edges */
+  .bg-grid-mask {
+    mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
+  }
+
+  .shimmer-text {
+    background-size: 200% auto;
+    animation: shimmer 5s linear infinite;
+  }
+</style>
+
+<div class="relative min-h-screen bg-[#020617] font-sans selection:bg-red-500/30 selection:text-red-200 pb-20 overflow-hidden">
+
+  <div class="absolute inset-0 z-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-size:4rem_4rem bg-grid-mask opacity-20 pointer-events-none"></div>
+  
+  <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-red-600/10 rounded-full blur-[128px] pointer-events-none animate-pulse-glow"></div>
+  <div class="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[128px] pointer-events-none animate-pulse-glow" style="animation-delay: 1s;"></div>
+
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+
+    <div class="text-center mb-16 md:mb-24 animate-fade-up" style="animation-delay: 0.1s;">
+      
+      <a href="/" class="inline-flex items-center text-sm font-medium text-slate-400 hover:text-red-400 transition-all mb-8 group">
+        <span class="p-1.5 rounded-full bg-slate-800/50 border border-slate-700 mr-2 group-hover:bg-red-500/20 group-hover:border-red-500/30 transition-all">
+            <svg class="w-4 h-4 transform group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </span>
+        Back to Home
+      </a>
+      
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold flex justify-center text-white tracking-tight mb-6">
+        Scam <span class="text-transparent bg-clip-text bg-linear-to-r from-red-500 via-orange-400 to-red-500 shimmer-text">Dictionary</span>
+      </h1>
+      
+      <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+        Decode the tactics. From <span class="text-slate-200 font-semibold border-b border-red-500/30">Nagad</span> fraud to <span class="text-slate-200 font-semibold border-b border-red-500/30">Job</span> scams, knowledge is your strongest shield in Bangladesh.
+      </p>
+
+      <div class="mt-12 max-w-xl mx-auto relative group z-20">
+        <div class="absolute -inset-0.5 bg-linear-to-r from-red-500 to-blue-500 rounded-xl blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+        
+        <div class="relative flex items-center bg-slate-900/90 backdrop-blur-xl rounded-xl p-2 border border-slate-700/50 shadow-2xl transition-all focus-within:ring-2 focus-within:ring-red-500/20">
+          <svg class="w-6 h-6 text-slate-400 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          <input type="text" placeholder="Search categories (e.g., 'Phishing')..." 
+                 class="w-full bg-transparent text-white border-none focus:ring-0 px-4 py-2 placeholder-slate-500 outline-none text-base">
+          <div class="hidden sm:flex items-center pr-2">
+            <kbd class="px-2 py-1 text-xs font-bold text-slate-500 bg-slate-800 rounded border border-slate-700">ESC</kbd>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      
+      {% for category in categories %}
+      <div class="group relative animate-fade-up" style="animation-delay: {{ forloop.counter|add:1 }}00ms;">
+        
+        <div class="absolute -inset-1px bg-linear-to-br from-red-500/40 via-transparent to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm"></div>
+        
+        <div class="relative h-full bg-[#0f172a] border border-slate-800 hover:border-slate-700/50 rounded-3xl p-6 md:p-8 flex flex-col transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_40px_-10px_rgba(220,38,38,0.15)] overflow-hidden">
+            
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-red-500/10 rounded-full blur-40px opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+            <div class="flex items-start justify-between mb-6 relative z-10">
+                <div class="w-16 h-16 rounded-2xl bg-slate-900/80 border border-slate-700 flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 group-hover:border-red-500/30 group-hover:bg-slate-800 transition-all duration-300">
+                  {% if category.icon %}
+                    {{ category.icon }}
+                  {% else %}
+                    <span class="group-hover:animate-bounce">📂</span>
+                  {% endif %}
+                </div>
+                
+                <div class="w-10 h-10 rounded-full flex items-center justify-center border border-transparent group-hover:border-slate-700 group-hover:bg-slate-800 text-slate-600 group-hover:text-red-400 transition-all duration-300">
+                  <svg class="w-5 h-5 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-linear-to-r group-hover:from-white group-hover:to-red-200 transition-all relative z-10">
+                {{ category.name }}
+            </h3>
+
+            <p class="text-slate-400 text-sm md:text-base leading-relaxed mb-6 grow relative z-10">
+                {{ category.description|truncatechars:120 }}
+            </p>
+
+            <div class="mt-auto pt-5 border-t border-slate-800/50 flex items-center justify-between text-xs md:text-sm font-medium relative z-10">
+                <span class="flex items-center text-slate-500 group-hover:text-slate-300 transition-colors">
+                    <span class="w-2 h-2 rounded-full bg-slate-600 mr-2 group-hover:bg-red-500 group-hover:shadow-[0_0_8px_rgba(239,68,68,0.8)] transition-all"></span>
+                    Learn Prevention
+                </span>
+                <span class="text-slate-600 group-hover:text-red-400/80 transition-colors">Read More &rarr;</span>
+            </div>
+          
+            <a href="#" class="absolute inset-0 z-20 rounded-3xl focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:ring-offset-2 focus:ring-offset-slate-900"></a>
+        </div>
+      </div>
+
+      {% empty %}
+      <div class="col-span-full flex flex-col items-center justify-center py-24 text-center animate-fade-up">
+        <div class="relative group cursor-default">
+            <div class="absolute inset-0 bg-red-500/20 blur-2xl rounded-full group-hover:bg-red-500/30 transition-colors"></div>
+            <div class="relative w-24 h-24 bg-slate-900 rounded-full flex items-center justify-center border border-slate-700 mb-6 shadow-2xl">
+                <svg class="w-10 h-10 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+            </div>
+        </div>
+        <h3 class="text-2xl font-bold text-white mb-2">No Categories Found</h3>
+        <p class="text-slate-400 max-w-sm mx-auto">It looks like the knowledge base is currently empty. Please check back later.</p>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</div>
+{% endblock %}

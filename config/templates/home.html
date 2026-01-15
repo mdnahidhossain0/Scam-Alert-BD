@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+{% block title %}Home | Scam Protection Bangladesh{% endblock %}
+
+{% block content %}
+
+<style>
+  /* Floating blobs animation */
+  @keyframes float {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+  .animate-float { animation: float 7s infinite ease-in-out; }
+  .animate-float-delayed { animation: float 7s infinite ease-in-out 3.5s; }
+
+  /* Scanning line animation */
+  @keyframes scan {
+    0% { top: -100%; opacity: 0; }
+    50% { opacity: 1; }
+    100% { top: 200%; opacity: 0; }
+  }
+  .group:hover .scan-line {
+    animation: scan 1.5s linear infinite;
+  }
+
+  /* Text Shimmer */
+  @keyframes text-shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  .text-shimmer {
+    background-size: 200% auto;
+    animation: text-shimmer 3s linear infinite;
+  }
+  
+  /* Fade Up Stagger */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up {
+    animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    opacity: 0; /* Start hidden */
+  }
+</style>
+
+<div class="relative min-h-screen bg-[#020617] overflow-hidden font-sans selection:bg-red-500/30 selection:text-red-200">
+
+  <div class="absolute inset-0 z-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-size-[4rem_4rem] mask-[radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20 pointer-events-none"></div>
+
+  <div class="absolute inset-0 z-0 pointer-events-none">
+    <canvas id="bg-canvas" class="w-full h-full block"></canvas>
+  </div>
+
+  <div class="absolute top-0 left-1/4 w-96 h-96 bg-red-600/20 rounded-full blur-[100px] animate-float pointer-events-none"></div>
+  <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[100px] animate-float-delayed pointer-events-none"></div>
+
+  <div class="relative z-10 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+
+    <section class="w-full max-w-5xl mx-auto text-center mt-6 animate-fade-up" style="animation-delay: 0.1s;">
+      
+      <div class="relative p-1 rounded-3xl bg-linear-to-b from-white/10 to-white/0 shadow-2xl backdrop-blur-sm">
+        <div class="absolute inset-0 bg-linear-to-r from-red-500/20 to-blue-500/20 rounded-3xl blur-xl opacity-50"></div>
+        
+        <div class="relative px-6 py-16 md:py-20 bg-[#0B1121]/80 rounded-[22px] border border-white/5 backdrop-blur-xl overflow-hidden">
+          
+          <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-red-500/30 rounded-full blur-[80px]"></div>
+
+          <div class="relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold tracking-wide uppercase mb-6 hover:bg-red-500/20 transition-colors cursor-default">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+              </span>
+              Live Threat Detection
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-black text-white tracking-tight mb-6 leading-tight">
+              Protect Yourself From <br class="hidden md:block" />
+              <span class="text-transparent bg-clip-text bg-linear-to-r from-red-500 via-orange-400 to-red-500 text-shimmer">
+                Online & Financial Scams
+              </span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+              Advanced AI detection for <span class="text-slate-200 font-medium">bKash, Nagad</span>, and bank fraud. 
+              <br class="hidden sm:block"> Built for Bangladesh. Free. Anonymous.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-5">
+              <a href="{% url 'checker' %}" 
+                 class="group relative inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-200 bg-red-600 rounded-xl overflow-hidden hover:scale-105 hover:shadow-[0_0_40px_-10px_rgba(220,38,38,0.5)]">
+                <div class="absolute inset-0 w-full h-full bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1s_infinite]"></div>
+                <span>🚨 Check Scam ID</span>
+              </a>
+
+              <a href="{% url 'external_scan' %}" 
+                 class="relative inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-200 bg-slate-800 border border-slate-700 rounded-xl hover:bg-slate-700 hover:border-slate-500 hover:text-cyan-400 group">
+                 <span class="absolute inset-0 w-full h-full bg-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                🧠 Smart Scan
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full max-w-6xl mx-auto animate-fade-up" style="animation-delay: 0.3s;">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold text-white mb-3">AI Protection in Your Chat</h2>
+        <p class="text-slate-400">Forward suspicious messages to our AI bots for instant analysis.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <a href="https://wa.me/19548585275" target="_blank"
+           class="group relative flex items-center p-1 rounded-2xl bg-linear-to-b from-slate-700/50 to-slate-900/50 hover:from-green-500/50 hover:to-slate-900 transition-all duration-500 overflow-hidden">
+          
+          <div class="scan-line absolute left-0 w-full h-24 bg-linear-to-b from-transparent via-green-400/30 to-transparent blur-md z-0 pointer-events-none"></div>
+
+          <div class="relative w-full h-full p-6 bg-[#0f172a] rounded-xl flex items-center z-10 border border-slate-800 group-hover:border-green-500/30 transition-colors">
+            <div class="w-16 h-16 bg-green-900/20 rounded-full flex items-center justify-center mr-5 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+               <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="w-9 h-9 drop-shadow-lg">
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-100 group-hover:text-green-400 transition-colors">WhatsApp AI Bot</h3>
+              <p class="text-sm text-slate-500 group-hover:text-slate-400 mt-1">"Is this job offer real?"</p>
+            </div>
+            <div class="ml-auto w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center group-hover:bg-green-600 group-hover:text-white transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.facebook.com/messages/t/102488646283695" target="_blank"
+           class="group relative flex items-center p-1 rounded-2xl bg-linear-to-b from-slate-700/50 to-slate-900/50 hover:from-blue-500/50 hover:to-slate-900 transition-all duration-500 overflow-hidden">
+          
+          <div class="scan-line absolute left-0 w-full h-24 bg-linear-to-b from-transparent via-blue-400/30 to-transparent blur-md z-0 pointer-events-none" style="animation-delay: 0.75s"></div>
+
+          <div class="relative w-full h-full p-6 bg-[#0f172a] rounded-xl flex items-center z-10 border border-slate-800 group-hover:border-blue-500/30 transition-colors">
+            <div class="w-16 h-16 bg-blue-900/20 rounded-full flex items-center justify-center mr-5 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300">
+               <img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Facebook_Messenger_logo_2020.svg" alt="Messenger" class="w-9 h-9 drop-shadow-lg">
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-100 group-hover:text-blue-400 transition-colors">Messenger AI Bot</h3>
+              <p class="text-sm text-slate-500 group-hover:text-slate-400 mt-1">Send screenshots to verify.</p>
+            </div>
+            <div class="ml-auto w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="w-full max-w-7xl mx-auto pb-10">
+      <div class="flex items-center justify-between mb-10 animate-fade-up" style="animation-delay: 0.4s;">
+        <h2 class="text-2xl font-bold text-white">What You Can Do</h2>
+        <div class="h-px bg-linear-to-r from-slate-800 to-transparent grow ml-6"></div>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <a href="{% url 'checker' %}" class="group relative p-6 bg-slate-900/40 border border-white/5 rounded-2xl hover:bg-slate-800/60 transition-all duration-300 hover:-translate-y-2 animate-fade-up" style="animation-delay: 0.5s;">
+          <div class="absolute inset-0 bg-linear-to-br from-red-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl"></div>
+          <div class="w-14 h-14 bg-red-500/10 rounded-xl flex items-center justify-center text-3xl mb-4 border border-red-500/10 group-hover:border-red-500/50 group-hover:shadow-[0_0_20px_-5px_rgba(239,68,68,0.4)] transition-all">🚨</div>
+          <h3 class="text-lg font-bold text-slate-100 mb-2 group-hover:text-red-400 transition-colors">Scam Checker</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Search our database for known scam numbers and Fake Nagad/bKash IDs.</p>
+        </a>
+
+        <a href="{% url 'external_scan' %}" class="group relative p-6 bg-slate-900/40 border border-white/5 rounded-2xl hover:bg-slate-800/60 transition-all duration-300 hover:-translate-y-2 animate-fade-up" style="animation-delay: 0.6s;">
+          <div class="absolute inset-0 bg-linear-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl"></div>
+          <div class="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center text-3xl mb-4 border border-blue-500/10 group-hover:border-blue-500/50 group-hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.4)] transition-all">🌐</div>
+          <h3 class="text-lg font-bold text-slate-100 mb-2 group-hover:text-blue-400 transition-colors">URL Scanner</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Analyze links for phishing attacks and malware before you click.</p>
+        </a>
+
+        <a href="{% url 'categories' %}" class="group relative p-6 bg-slate-900/40 border border-white/5 rounded-2xl hover:bg-slate-800/60 transition-all duration-300 hover:-translate-y-2 animate-fade-up" style="animation-delay: 0.8s;">
+          <div class="absolute inset-0 bg-linear-to-br from-yellow-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl"></div>
+          <div class="w-14 h-14 bg-yellow-500/10 rounded-xl flex items-center justify-center text-3xl mb-4 border border-yellow-500/10 group-hover:border-yellow-500/50 group-hover:shadow-[0_0_20px_-5px_rgba(234,179,8,0.4)] transition-all">📂</div>
+          <h3 class="text-lg font-bold text-slate-100 mb-2 group-hover:text-yellow-400 transition-colors">Scam Categories</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Educate yourself on the latest tactics used by local fraudsters.</p>
+        </a>
+
+        <a href="{% url 'stories' %}" class="group relative p-6 bg-slate-900/40 border border-white/5 rounded-2xl hover:bg-slate-800/60 transition-all duration-300 hover:-translate-y-2 animate-fade-up" style="animation-delay: 0.9s;">
+          <div class="absolute inset-0 bg-linear-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl"></div>
+          <div class="w-14 h-14 bg-emerald-500/10 rounded-xl flex items-center justify-center text-3xl mb-4 border border-emerald-500/10 group-hover:border-emerald-500/50 group-hover:shadow-[0_0_20px_-5px_rgba(16,185,129,0.4)] transition-all">🗣️</div>
+          <h3 class="text-lg font-bold text-slate-100 mb-2 group-hover:text-emerald-400 transition-colors">Community Stories</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Read real-life stories from victims to recognize patterns early.</p>
+        </a>
+
+        <a href="{% url 'report' %}" class="group relative p-6 bg-slate-900/40 border border-white/5 rounded-2xl hover:bg-slate-800/60 transition-all duration-300 hover:-translate-y-2 animate-fade-up" style="animation-delay: 1.0s;">
+          <div class="absolute inset-0 bg-linear-to-br from-red-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl"></div>
+          <div class="w-14 h-14 bg-red-500/10 rounded-xl flex items-center justify-center text-3xl mb-4 border border-red-500/10 group-hover:border-red-500/50 group-hover:shadow-[0_0_20px_-5px_rgba(239,68,68,0.4)] transition-all">📢</div>
+          <h3 class="text-lg font-bold text-slate-100 mb-2 group-hover:text-red-400 transition-colors">Report Scam</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Got scammed? Report the number anonymously to protect others.</p>
+        </a>
+
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById("bg-canvas");
+  const ctx = canvas.getContext("2d");
+
+  let w, h, particles = [];
+  const isMobile = window.innerWidth < 768;
+  const COUNT = isMobile ? 35 : 70; // Optimized count
+  
+  let mouse = { x: null, y: null }; // Start null so particles don't bunch at 0,0
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+
+  window.addEventListener("mousemove", e => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  window.addEventListener("mouseleave", () => {
+    mouse.x = null;
+    mouse.y = null;
+  });
+
+  class Particle {
+    constructor() {
+      this.reset(true);
+    }
+
+    reset(initial = false) {
+      this.x = Math.random() * w;
+      this.y = Math.random() * h;
+      this.vx = (Math.random() - 0.5) * 0.3; // Slower, floating speed
+      this.vy = (Math.random() - 0.5) * 0.3;
+      this.r = Math.random() * 1.5 + 0.5; // Tiny dots
+      this.baseOpacity = Math.random() * 0.4 + 0.1;
+      this.opacity = this.baseOpacity;
+      
+      // If resizing, we might just spawn randomly, 
+      // but for initial load, spawn everywhere.
+    }
+
+    move() {
+      // Mouse interaction
+      if (mouse.x != null) {
+        const dx = mouse.x - this.x;
+        const dy = mouse.y - this.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        const force = 150;
+        
+        if(dist < force) {
+          const angle = Math.atan2(dy, dx);
+          const push = (force - dist) / force; // 0 to 1
+          
+          this.x -= Math.cos(angle) * push * 2;
+          this.y -= Math.sin(angle) * push * 2;
+        }
+      }
+
+      this.x += this.vx;
+      this.y += this.vy;
+
+      // Wrap around screen
+      if (this.x < 0) this.x = w;
+      if (this.x > w) this.x = 0;
+      if (this.y < 0) this.y = h;
+      if (this.y > h) this.y = 0;
+    }
+
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(200, 200, 255, ${this.opacity})`; // Bluish white
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < COUNT; i++) {
+    particles.push(new Particle());
+  }
+
+  function connect() {
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+
+        // Connect only if close
+        if (dist < 120) {
+          // Opacity depends on distance
+          const alpha = (1 - dist/120) * 0.15;
+          ctx.strokeStyle = `rgba(239, 68, 68, ${alpha})`; // Red lines
+          ctx.lineWidth = 0.5;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => { p.move(); p.draw(); });
+    connect();
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+
+{% endblock %}

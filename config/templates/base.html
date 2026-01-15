@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+{% load static tailwind_tags %}
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Scam Alert BD{% endblock %}</title>
+  {% tailwind_css %}
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          animation: {
+            fade: "fadeIn .4s ease-in-out",
+            slide: "slideUp .5s ease-out"
+          },
+          keyframes: {
+            fadeIn: {
+              "0%": { opacity: 0 },
+              "100%": { opacity: 1 }
+            },
+            slideUp: {
+              "0%": { transform: "translateY(20px)", opacity: 0 },
+              "100%": { transform: "translateY(0)", opacity: 1 }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Dark Mode Script -->
+  <script>
+    function toggleDark() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    }
+    if (localStorage.theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen animate-fade">
+
+{% include "includes/topbar.html" %}
+
+<main class="px-5 py-6">
+  {% block content %}{% endblock %}
+</main>
+
+{% include "includes/fotter.html" %}
+
+</body>
+</html>
